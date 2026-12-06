@@ -50,6 +50,13 @@
   .go { background: var(--accent); color: #1a1a1a; font-weight: 700; font-size: .9rem;
     border-radius: 8px; padding: 6px 12px; white-space: nowrap; }
 
+  .sec-title { margin: 40px 0 14px; font-size: 1.1rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .slide { width: 100%; height: 100%; background: #1e516d; color: #fff; display: flex; flex-direction: column;
+    justify-content: center; gap: 8px; padding: 18px 22px; }
+  .slide small { color: #78b9d9; font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+  .slide strong { font-size: 1.3rem; line-height: 1.25; }
+  .slide i { width: 46px; height: 4px; background: #c4313a; display: block; }
+
   footer { margin-top: 36px; color: var(--muted); font-size: .85rem; text-align: center; }
   footer a { color: var(--accent-ink); }
 </style>
@@ -65,6 +72,18 @@
   </header>
 
   <main class="grid" id="grid"></main>
+
+  <h2 class="sec-title">Présentations</h2>
+  <section class="grid">
+    <a class="card" href="https://claude.ai/artifact/RLDLkc6WDsJEndmjRQFxD1" target="_blank" rel="noopener">
+      <div class="pic"><div class="slide"><small>Présentation aux directions</small><i></i><strong>L'IA au service de la formation</strong></div></div>
+      <div class="body">
+        <h2>L'IA au service de la formation</h2>
+        <p>Présentation du projet aux directions : démarche, résultats et suite, avec le simulateur de chariot élévateur comme exemple.</p>
+        <div class="meta"><span class="vers"></span><span class="go">Ouvrir →</span></div>
+      </div>
+    </a>
+  </section>
 
   <footer>
     Pavillon de l'Avenir — Centre de services scolaire de Kamouraska–Rivière-du-Loup
