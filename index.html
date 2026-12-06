@@ -44,6 +44,9 @@
   .body p { margin: 0; color: var(--text-2); font-size: .94rem; flex: 1; }
   .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
   .date { color: var(--muted); font-size: .82rem; }
+  .vers { display: flex; flex-direction: column; gap: 2px; }
+  .ver { color: var(--text); font-size: .86rem; font-weight: 700; }
+  .ver:empty { display: none; }
   .go { background: var(--accent); color: #1a1a1a; font-weight: 700; font-size: .9rem;
     border-radius: 8px; padding: 6px 12px; white-space: nowrap; }
 
@@ -73,16 +76,16 @@
 const PROJETS = [
   { repo: 'pontsroulants', titre: 'Pont roulant',
     texte: "Utilisation sécuritaire du pont roulant : élingage, signaux à bras, pièces en 3D, quiz et simulateur.",
-    image: '/pontsroulants/assets/pont-roulant.png' },
+    image: 'assets/pont.webp' },
   { repo: 'simulateur-chariot-elevateur', titre: 'Chariot élévateur',
     texte: "Conduite sécuritaire du chariot élévateur : pièces en 3D, situations rejouées, quiz et parcours notés.",
-    image: '/simulateur-chariot-elevateur/assets/chariot.png', contain: true },
+    image: 'assets/chariot.webp' },
   { repo: 'camiongrue', titre: 'Camion-grue',
     texte: "Opération sécuritaire d'un camion-grue à flèche articulée : lois, études d'accidents, pièces en 3D et signaux.",
-    image: null },
+    image: 'assets/camion.webp' },
   { repo: 'chargeursurroues', titre: 'Chargeur sur roues',
     texte: "Conduite sécuritaire du chargeur sur roues : stabilité, charge nominale, techniques de travail et vérification.",
-    image: '/chargeursurroues/assets/chargeur.png' },
+    image: 'assets/chargeur.webp' },
 ];
 
 const OWNER = 'mathieuocp';
@@ -109,11 +112,19 @@ for (const p of PROJETS) {
     <div class="body">
       <h2>${p.titre}</h2>
       <p>${p.texte}</p>
-      <div class="meta"><span class="date" data-repo="${p.repo}"></span><span class="go">Ouvrir →</span></div>
+      <div class="meta"><span class="vers"><b class="ver" data-repo="${p.repo}"></b><span class="date" data-repo="${p.repo}"></span></span><span class="go">Ouvrir →</span></div>
     </div>`;
   const img = a.querySelector('img');
   if (img) img.onerror = () => { img.parentElement.innerHTML = DESSIN; };
   grid.appendChild(a);
+}
+
+// Version actuelle : lue dans src/version.js de chaque formation (même site, toujours à jour)
+for (const el of document.querySelectorAll('.ver')) {
+  fetch(`/${el.dataset.repo}/src/version.js`, { cache: 'no-cache' })
+    .then(r => r.ok ? r.text() : '')
+    .then(t => { const m = /VERSION\s*=\s*['"]([^'"]+)['"]/.exec(t); if (m) el.textContent = 'Version ' + m[1]; })
+    .catch(() => {});
 }
 
 // Date de la dernière mise à jour, lue sur GitHub (si la connexion le permet).

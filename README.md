@@ -5,3 +5,6 @@ Elle donne accès aux formations : pont roulant, chariot élévateur, camion-gru
 
 Pour ajouter une formation : ajouter une ligne dans la liste `PROJETS` de `index.html`
 (nom du dépôt, titre, texte, image).
+
+Images des cartes : `assets/*.webp`, vues rapprochées tirées du modèle 3D de chaque formation.
+Version affichée : lue dans `src/version.js` de chaque formation (mise à jour automatique à chaque publication).
