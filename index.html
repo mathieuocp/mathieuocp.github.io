@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formations en ligne — Pavillon de l'Avenir</title>
-<meta name="description" content="Formations interactives sur l'utilisation sécuritaire de l'équipement : pont roulant, chariot élévateur, camion-grue et chargeur sur roues.">
+<meta name="description" content="Formations interactives sur l'utilisation sécuritaire de l'équipement : pont roulant, chariot élévateur, camion-grue et chargeur sur roues. Outil d'assemblage de visites virtuelles 360°.">
 <style>
   :root {
     --bg: #e6ecf2; --panel: #ffffff; --surface: #f3f6f9; --surface-2: #e3e9ef;
@@ -62,6 +62,18 @@
   .sec-note { margin: -6px 0 16px; color: var(--text-2); }
   @media (max-width: 700px) { .feature { flex-direction: column; } .feature .pic { flex: none; aspect-ratio: 16 / 10; min-height: 0; } }
 
+  .tool { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 10px var(--shadow); }
+  .tool .pic { flex: 0 0 42%; aspect-ratio: auto; min-height: 260px; background: #1e395d; }
+  .tool .body { padding: 22px 24px; gap: 10px; justify-content: center; }
+  .tool .body h2 { font-size: 1.5rem; }
+  .tool .body p { flex: none; font-size: 1rem; }
+  .tool ol { margin: 0; padding-left: 1.3em; color: var(--text-2); }
+  .tool .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .tool .links a { text-decoration: none; }
+  .go.alt { background: transparent; color: var(--accent-ink); border: 1.5px solid var(--accent); }
+  .tool .links a:hover .go, .tool .links a:focus-visible .go { filter: brightness(.95); outline: none; }
+  @media (max-width: 700px) { .tool { flex-direction: column; } .tool .pic { flex: none; aspect-ratio: 16 / 10; min-height: 0; } }
+
   footer { margin-top: 36px; color: var(--muted); font-size: .85rem; text-align: center; }
   footer a { color: var(--accent-ink); }
 </style>
@@ -91,6 +103,43 @@
   <h2 class="sec-title">Formations</h2>
   <p class="sec-note">Ces formations peuvent servir en classe. Ce sont aussi des <b>preuves de concept</b> : elles montrent ce que l'IA permet de créer aujourd'hui.</p>
   <main class="grid" id="grid"></main>
+
+  <h2 class="sec-title">Outils</h2>
+  <p class="sec-note">Des outils simples pour le personnel du centre.</p>
+  <section class="tool">
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 400 260">
+        <defs><linearGradient id="sky" x1="0" x2="1"><stop offset="0" stop-color="#2b688d"/><stop offset="1" stop-color="#78b9d9"/></linearGradient></defs>
+        <rect width="400" height="260" fill="#1e395d"/>
+        <rect x="24" y="30" width="352" height="120" rx="8" fill="url(#sky)"/>
+        <rect x="24" y="104" width="352" height="46" fill="#3b3c3e" opacity=".55"/>
+        <g fill="#e6ecf2" opacity=".85"><rect x="52" y="62" width="44" height="42"/><rect x="128" y="50" width="70" height="54"/><rect x="232" y="66" width="36" height="38"/><rect x="300" y="56" width="52" height="48"/></g>
+        <circle cx="206" cy="124" r="15" fill="#d71920" stroke="#fff" stroke-width="3"/><path d="M199 128l7-7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="200" y="22" fill="#fff" font-family="system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle">360°</text>
+        <rect x="24" y="168" width="352" height="72" rx="8" fill="#f3f6f9"/>
+        <g stroke="#2b688d" stroke-width="3"><line x1="70" y1="204" x2="150" y2="190"/><line x1="150" y1="190" x2="230" y2="214"/><line x1="230" y1="214" x2="320" y2="196"/></g>
+        <g fill="#2b688d" stroke="#fff" stroke-width="2.5"><circle cx="70" cy="204" r="8"/><circle cx="230" cy="214" r="8"/><circle cx="320" cy="196" r="8"/></g>
+        <circle cx="150" cy="190" r="10" fill="#d71920" stroke="#fff" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <div class="body">
+      <span class="kicker">Visite virtuelle 360°</span>
+      <h2>Assembler une visite 360 du centre, sans être spécialiste</h2>
+      <p>Les logiciels de visite 360 demandent de placer chaque flèche à la main, photo par photo. Cet outil enlève cette complexité : vos photos sont classées par secteur de formation, posées sur un plan, puis orientées d'un seul clic chacune. Toutes les flèches de navigation se calculent toutes seules.</p>
+      <ol>
+        <li>Importer et classer les photos par secteur et par programme.</li>
+        <li>Les placer sur le plan de l'école et relier les voisines.</li>
+        <li>Cliquer une fois dans chaque photo pour l'orienter.</li>
+        <li>Publier : une visite élégante, avec un mode présentation automatique.</li>
+      </ol>
+      <p>Un guide accompagne chaque étape.</p>
+      <div class="links">
+        <a href="/visite360cfppa/"><span class="go">Voir la visite →</span></a>
+        <a href="/visite360cfppa/editeur.html"><span class="go alt">Ouvrir l'éditeur</span></a>
+      </div>
+      <span class="date" data-repo="visite360cfppa"></span>
+    </div>
+  </section>
 
   <footer>
     Pavillon de l'Avenir — Centre de services scolaire de Kamouraska–Rivière-du-Loup

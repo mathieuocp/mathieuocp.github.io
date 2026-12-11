@@ -8,3 +8,5 @@ Pour ajouter une formation : ajouter une ligne dans la liste `PROJETS` de `index
 
 Images des cartes : `assets/*.webp`, vues rapprochées tirées du modèle 3D de chaque formation.
 Version affichée : lue dans `src/version.js` de chaque formation (mise à jour automatique à chaque publication).
+
+Section « Outils » : la visite virtuelle 360° (dépôt `visite360cfppa`), écrite directement dans `index.html`.
