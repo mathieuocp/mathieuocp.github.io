@@ -62,6 +62,7 @@
   .sec-note { margin: -6px 0 16px; color: var(--text-2); }
   @media (max-width: 700px) { .feature { flex-direction: column; } .feature .pic { flex: none; aspect-ratio: 16 / 10; min-height: 0; } }
 
+  .feature { margin-bottom: 20px; }
   .tool { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 10px var(--shadow); }
   .tool .pic { flex: 0 0 42%; aspect-ratio: auto; min-height: 260px; background: #1e395d; }
   .tool .body { padding: 22px 24px; gap: 10px; justify-content: center; }
@@ -74,6 +75,35 @@
   .tool .links a:hover .go, .tool .links a:focus-visible .go { filter: brightness(.95); outline: none; }
   @media (max-width: 700px) { .tool { flex-direction: column; } .tool .pic { flex: none; aspect-ratio: 16 / 10; min-height: 0; } }
 
+  .card.f { cursor: default; }
+  .card.f:hover { transform: none; }
+  .card.f .pic { display: block; }
+  .card .open { text-decoration: none; }
+  .card .open:hover .go, .card .open:focus-visible .go { filter: brightness(.93); }
+  .verbtn { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; color: var(--text); font: inherit; cursor: pointer; text-align: left; }
+  .verbtn:hover, .verbtn:focus-visible { border-color: var(--accent); outline: none; }
+  .verbtn .ver { font-size: .86rem; }
+  .verbtn .ver:empty::before { content: 'Version'; }
+  .verbtn small { color: var(--accent-ink); font-size: .78rem; font-weight: 600; }
+  dialog#log { width: min(640px, calc(100vw - 24px)); max-height: min(82vh, 760px); padding: 0; border: 1px solid var(--line);
+    border-radius: var(--radius); background: var(--panel); color: var(--text); box-shadow: 0 16px 50px var(--shadow); }
+  dialog#log::backdrop { background: rgba(10, 20, 30, .55); }
+  .log-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; background: var(--panel); }
+  .log-head h2 { margin: 0; font-size: 1.15rem; flex: 1; }
+  .log-head button { background: var(--surface-2); border: 0; border-radius: 8px; padding: 6px 12px; font: inherit; color: var(--text); cursor: pointer; }
+  .log-list { list-style: none; margin: 0; padding: 6px 18px 18px; }
+  .log-list li { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .log-list li:last-child { border-bottom: 0; }
+  .log-top { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .log-date { color: var(--muted); font-size: .85rem; min-width: 8.5em; }
+  .log-v { font-weight: 700; font-size: .85rem; background: var(--surface-2); border-radius: 6px; padding: 1px 7px; }
+  .log-t { font-weight: 600; }
+  .log-list details summary { cursor: pointer; color: var(--accent-ink); font-size: .85rem; margin-top: 4px; }
+  .log-list details p { margin: 6px 0 0; color: var(--text-2); font-size: .92rem; }
+  .log-msg { color: var(--muted); padding: 16px 0; }
+
   footer { margin-top: 36px; color: var(--muted); font-size: .85rem; text-align: center; }
   footer a { color: var(--accent-ink); }
 </style>
@@ -84,28 +114,28 @@
     <div class="logo" role="img" aria-label="Pavillon de l'Avenir, centre de formation professionnelle"></div>
     <div>
       <h1>Formations en ligne</h1>
-      <p>Utilisation sécuritaire de l'équipement. Choisissez une formation.</p>
+      <p>Utilisation sécuritaire de l'équipement : quatre formations interactives, avec simulateur.</p>
     </div>
   </header>
 
-  <a class="card feature" href="https://claude.ai/artifact/RLDLkc6WDsJEndmjRQFxD1" target="_blank" rel="noopener">
+  <h2 class="sec-title">Formations</h2>
+  <p class="sec-note">Touchez la version pour voir les nouveautés, avec leurs dates. <b>Ouvrir</b> lance la formation.</p>
+  <main class="grid" id="grid"></main>
+
+  <h2 class="sec-title">Pour aller plus loin</h2>
+  <p class="sec-note">Le rapport de création des formations, et un outil complémentaire pour le personnel du centre.</p>
+  <a class="card feature" href="presentation.html">
     <div class="pic mosaic" aria-hidden="true">
-      <img src="assets/chariot.webp" alt=""><img src="assets/chargeur.webp" alt=""><img src="assets/pont.webp" alt=""><img src="assets/camion.webp" alt="">
+      <img src="assets/presentation/jour1.webp" alt=""><img src="assets/presentation/jour3.webp" alt=""><img src="assets/presentation/jour4.webp" alt=""><img src="assets/presentation/jour5.webp" alt="">
     </div>
     <div class="body">
-      <span class="kicker">Présentation</span>
-      <h2>Ce qu'un enseignant peut construire avec l'IA</h2>
-      <p>Une preuve de concept : des formations avec simulateurs en 3D, créées par un enseignant avec l'IA. Ce que ça permet pour la pédagogie active, la réussite des élèves et le travail de tous nos employés.</p>
-      <div class="meta"><span class="date">Pour les directions et les équipes</span><span class="go">Voir la présentation →</span></div>
+      <span class="kicker">Rapport de création</span>
+      <h2>Preuve de concept : ce que l'intelligence artificielle peut offrir à l'enseignement moderne</h2>
+      <p>Comment une question inattendue est devenue quatre formations interactives, en quelques semaines. Vitesse, complexité, forces pédagogiques, et le rôle essentiel du spécialiste.</p>
+      <div class="meta"><span class="date">Pour les directions et les conseillers pédagogiques</span><span class="go">Lire le rapport →</span></div>
     </div>
   </a>
 
-  <h2 class="sec-title">Formations</h2>
-  <p class="sec-note">Ces formations peuvent servir en classe. Ce sont aussi des <b>preuves de concept</b> : elles montrent ce que l'IA permet de créer aujourd'hui.</p>
-  <main class="grid" id="grid"></main>
-
-  <h2 class="sec-title">Outils</h2>
-  <p class="sec-note">Des outils simples pour le personnel du centre.</p>
   <section class="tool">
     <div class="pic" aria-hidden="true">
       <svg viewBox="0 0 400 260">
@@ -140,6 +170,11 @@
       <span class="date" data-repo="visite360cfppa"></span>
     </div>
   </section>
+
+  <dialog id="log" aria-labelledby="log-title">
+    <div class="log-head"><h2 id="log-title">Dernières mises à jour</h2><button type="button" id="log-close">Fermer</button></div>
+    <ul class="log-list" id="log-list"></ul>
+  </dialog>
 
   <footer>
     Pavillon de l'Avenir — Centre de services scolaire de Kamouraska–Rivière-du-Loup
@@ -179,19 +214,22 @@ const DESSIN = `<svg viewBox="0 0 320 200" aria-hidden="true">
 
 const grid = document.getElementById('grid');
 for (const p of PROJETS) {
-  const a = document.createElement('a');
-  a.className = 'card';
-  a.href = `/${p.repo}/`;
-  a.innerHTML = `
-    <div class="pic">${p.image ? `<img src="${p.image}" alt="" loading="lazy"${p.contain ? ' class="contain"' : ''}>` : DESSIN}</div>
+  const c = document.createElement('article');
+  c.className = 'card f';
+  c.innerHTML = `
+    <a class="pic" href="/${p.repo}/" tabindex="-1" aria-hidden="true">${p.image ? `<img src="${p.image}" alt="" loading="lazy"${p.contain ? ' class="contain"' : ''}>` : DESSIN}</a>
     <div class="body">
       <h2>${p.titre}</h2>
       <p>${p.texte}</p>
-      <div class="meta"><span class="vers"><b class="ver" data-repo="${p.repo}"></b><span class="date" data-repo="${p.repo}"></span></span><span class="go">Ouvrir →</span></div>
+      <div class="meta">
+        <button type="button" class="verbtn" data-repo="${p.repo}" data-titre="${p.titre}"><b class="ver" data-repo="${p.repo}"></b><small>Nouveautés</small></button>
+        <a class="open" href="/${p.repo}/"><span class="go">Ouvrir →</span></a>
+      </div>
+      <span class="date" data-repo="${p.repo}"></span>
     </div>`;
-  const img = a.querySelector('img');
+  const img = c.querySelector('img');
   if (img) img.onerror = () => { img.parentElement.innerHTML = DESSIN; };
-  grid.appendChild(a);
+  grid.appendChild(c);
 }
 
 // Version actuelle : lue dans src/version.js de chaque formation (même site, toujours à jour)
@@ -210,6 +248,47 @@ for (const el of document.querySelectorAll('.date')) {
     .then(d => { if (d && d.pushed_at) el.textContent = 'Mis à jour le ' + fmt.format(new Date(d.pushed_at)); })
     .catch(() => {});
 }
+
+// Historique : pull requests fusionnées (titre et date, GitHub) + détails tirés du README de la formation.
+const dlg = document.getElementById('log'), list = document.getElementById('log-list');
+document.getElementById('log-close').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const md = t => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+function notes(readme) {
+  const m = new Map();
+  for (const x of readme.matchAll(/^- \*\*(\d+(?:\.\d+)+)\*\*\s*:\s*(.+)$/gm)) if (!m.has(x[1])) m.set(x[1], x[2]);
+  for (const x of readme.matchAll(/^### (\d+(?:\.\d+)+)\s*\n+((?:- .+\n?)+)/gm))
+    if (!m.has(x[1])) m.set(x[1], x[2].trim().split('\n').map(l => l.replace(/^- /, '')).join(' '));
+  return m;
+}
+const cache = {};
+function charger(repo) {
+  return cache[repo] ||= Promise.all([
+    fetch(`https://api.github.com/repos/${OWNER}/${repo}/pulls?state=closed&per_page=40`).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch(`https://raw.githubusercontent.com/${OWNER}/${repo}/main/README.md`).then(r => r.ok ? r.text() : '').catch(() => ''),
+  ]).then(([prs, readme]) => {
+    const n = notes(readme), out = [];
+    for (const pr of prs || []) {
+      if (!pr.merged_at || pr.base?.ref !== 'main') continue;
+      const v = /\((\d+(?:\.\d+)+)\)\s*$/.exec(pr.title);
+      out.push({ date: pr.merged_at, v: v ? v[1] : '', t: pr.title.replace(/\s*\([\d.]+\)\s*$/, ''), d: v ? n.get(v[1]) : '' });
+    }
+    if (!out.length) for (const [v, d] of [...n].slice(0, 20)) out.push({ v, d, t: '', date: '' });
+    return out.slice(0, 20);
+  });
+}
+const fmtLong = new Intl.DateTimeFormat('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' });
+for (const b of document.querySelectorAll('.verbtn')) b.onclick = async () => {
+  document.getElementById('log-title').textContent = `${b.dataset.titre} : dernières mises à jour`;
+  list.innerHTML = '<li class="log-msg">Chargement…</li>';
+  dlg.showModal();
+  const items = await charger(b.dataset.repo);
+  list.innerHTML = items.length ? items.map(i => `<li>
+      <div class="log-top"><span class="log-date">${i.date ? fmtLong.format(new Date(i.date)) : ''}</span>${i.v ? `<span class="log-v">${i.v}</span>` : ''}<span class="log-t">${esc(i.t)}</span></div>
+      ${i.d ? (i.t ? `<details><summary>Détails</summary><p>${md(i.d)}</p></details>` : `<p>${md(i.d)}</p>`) : ''}
+    </li>`).join('') : '<li class="log-msg">Historique non disponible pour le moment.</li>';
+};
 </script>
 </body>
 </html>
